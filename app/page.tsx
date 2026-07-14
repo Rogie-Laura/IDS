@@ -40,12 +40,20 @@ export default async function HomePage({ searchParams }: PageProps) {
           <code>GOOGLE_CLIENT_SECRET</code>, at <code>GOOGLE_REDIRECT_URI</code>{" "}
           sa <code>.env.local</code> o sa Vercel env settings.
         </div>
-      ) : !isConnected ? (
-        <Link href="/api/auth/google" className="btn-connect">
+      ) : null}
+
+      <UploadForm isConnected={isConnected} />
+
+      {hasGoogleEnv && !isConnected && (
+        <Link href="/api/auth/google" className="btn-connect connect-secondary">
           Connect to Google Drive
         </Link>
-      ) : (
-        <UploadForm />
+      )}
+
+      {hasGoogleEnv && isConnected && (
+        <div className="note success connected-status">
+          Google Drive: Connected
+        </div>
       )}
 
       <div className="note small">

@@ -8,7 +8,11 @@ type UploadResult = {
   url: string;
 };
 
-export function UploadForm() {
+type UploadFormProps = {
+  isConnected: boolean;
+};
+
+export function UploadForm({ isConnected }: UploadFormProps) {
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<UploadResult | null>(null);
@@ -19,6 +23,12 @@ export function UploadForm() {
     setLoading(true);
     setError(null);
     setResult(null);
+
+    if (!isConnected) {
+      setError("Preview mode lang — i-connect muna ang Google Drive bago mag-send.");
+      setLoading(false);
+      return;
+    }
 
     try {
       const response = await fetch("/api/upload", {
@@ -62,6 +72,13 @@ export function UploadForm() {
           {loading ? "Sending..." : "Send to Google Drive"}
         </button>
       </form>
+
+      {!isConnected && (
+        <div className="note">
+          Preview mode: makikita mo na ang buong interface. Para talagang
+          mapunta sa Drive, i-connect muna ang Google account mo.
+        </div>
+      )}
 
       {result && (
         <div className="note success">

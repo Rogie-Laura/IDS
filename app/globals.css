@@ -90,6 +90,14 @@ button:disabled {
   background: linear-gradient(135deg, #28a745, #218838);
 }
 
+.connect-secondary {
+  margin-top: 16px;
+}
+
+.connected-status {
+  margin-top: 16px;
+}
+
 .note {
   margin-top: 24px;
   padding: 12px;
