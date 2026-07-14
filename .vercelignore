@@ -1,0 +1,10 @@
+vendor
+node_modules
+.next
+composer.json
+composer.lock
+credentials.json.example
+index.php
+oauth_callback.php
+token.json
+credentials.json
